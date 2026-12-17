@@ -1,0 +1,17 @@
+[Unit]
+Description=Eksport faktur sprzedaży z KSeF do data/sales.json
+After=network-online.target
+Wants=network-online.target
+OnFailure=ksef-drive-sync-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ksef-drive-sync
+ExecStart=/usr/bin/node /opt/ksef-drive-sync/scripts/export-sales.js
+User=ksefsync
+Group=ksefsync
+TimeoutStartSec=300
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ksef-drive-sync/data
+PrivateTmp=true

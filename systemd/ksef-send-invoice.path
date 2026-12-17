@@ -1,0 +1,10 @@
+[Unit]
+Description=Pilnuje kolejki faktur do wysłania do KSeF
+
+# Katalog, do którego Twoja aplikacja zapisuje zlecenia (ten sam co
+# KSEF_QUEUE_DIR w ksef-send-invoice.service) - dostosuj do siebie.
+[Path]
+PathExistsGlob=/opt/ksef-kolejka/in/*.json
+
+[Install]
+WantedBy=multi-user.target

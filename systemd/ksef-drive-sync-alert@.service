@@ -1,0 +1,17 @@
+[Unit]
+Description=Mailowy alert o awarii usługi %I
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ksef-drive-sync
+ExecStart=/usr/bin/node /opt/ksef-drive-sync/scripts/alert-failure.js %I
+User=ksefsync
+Group=ksefsync
+# Zmienne środowiskowe są wczytywane z pliku .env w WorkingDirectory przez
+# bibliotekę dotenv - nie trzeba ich duplikować w systemd.
+
+# Odizolowanie procesu (dobra praktyka na serwerze produkcyjnym)
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ksef-drive-sync/data
+PrivateTmp=true

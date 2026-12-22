@@ -36,8 +36,9 @@ try {
     }));
 
   const previous = await readFile(TARGET, 'utf8').then((raw) => JSON.parse(raw).invoices, () => []);
-  const details = new Map(previous.filter((i) => i.lines).map(({ ksefNumber, corrects, saleDate, buyerAddress, lines }) => [ksefNumber, { corrects, saleDate, buyerAddress, lines }]));
-  const missing = invoices.filter((i) => !details.has(i.ksefNumber)).sort((a, b) => b.issueDate.localeCompare(a.issueDate));
+  const details = new Map(previous.filter((i) => i.lines).map(({ ksefNumber, corrects, dueDate, saleDate, buyerAddress, lines }) => [ksefNumber, { corrects, dueDate, saleDate, buyerAddress, lines }]));
+  // Bez dueDate (null = faktura bez terminu) są tylko wpisy sprzed jego dodania.
+  const missing = invoices.filter((i) => details.get(i.ksefNumber)?.dueDate === undefined).sort((a, b) => b.issueDate.localeCompare(a.issueDate));
   for (const { ksefNumber, invoiceNumber } of missing.slice(0, DETAILS_PER_RUN)) {
     try {
       details.set(ksefNumber, invoiceDetails(await downloadInvoiceXml(ksefNumber)));

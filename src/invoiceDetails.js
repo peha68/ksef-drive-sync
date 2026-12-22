@@ -7,6 +7,7 @@ export function invoiceDetails(xml) {
   const inv = parseInvoiceXml(xml);
   return {
     corrects: inv.korekta?.numerKsef || undefined,
+    dueDate: inv.platnosc?.terminPlatnosci || null,
     saleDate: inv.dataDostawy || inv.dataWystawienia,
     buyerAddress: inv.nabywca?.adres ?? '',
     lines: inv.pozycje.filter((p) => !p.stanPrzed).map((p) => ({

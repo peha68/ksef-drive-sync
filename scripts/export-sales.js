@@ -3,7 +3,9 @@
 // mogły je odczytać bez własnego dostępu do KSeF. Tylko odczyt z KSeF.
 // Do data/finance.json trafia cała sprzedaż i zakupy od początku 2026 (same
 // metadane) oraz koszty z rejestru, których w KSeF nie ma (skany).
+import { spawnSync } from 'node:child_process';
 import { readFile, writeFile, rename } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { downloadInvoiceXml, queryInvoices } from '../src/ksefClient.js';
 import { getAllRegisterRows } from '../src/invoiceRegister.js';
 import { invoiceDetails } from '../src/invoiceDetails.js';
@@ -73,6 +75,13 @@ try {
     console.log(`Zapisano ${finance.purchases.length} faktur zakupu i ${finance.scans.length} skanów.`);
   } catch (err) {
     console.error(`Eksport zakupów nie powiódł się: ${err.message}`);
+  }
+
+  // Na końcu, gdy nasze pliki są już zapisane. Kod błędu wysyła maila z alertem.
+  if (process.env.KSEF_COMPANY_NIP) {
+    const script = fileURLToPath(new URL('./export-company-sales.js', import.meta.url));
+    const { status } = spawnSync(process.execPath, [script], { stdio: 'inherit', timeout: 90000 });
+    if (status !== 0) process.exit(1);
   }
   process.exit(0);
 } catch (err) {

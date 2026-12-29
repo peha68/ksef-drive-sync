@@ -55,6 +55,7 @@ ksef-drive-sync/
 │   ├── get-refresh-token.js    # Jednorazowa autoryzacja OAuth (uruchamiane lokalnie)
 │   ├── backfill-pdfs.js        # Dogenerowuje brakujące PDF-y dla już pobranych XML-i
 │   ├── export-sales.js         # Metadane faktur sprzedaży -> data/sales.json (timer ksef-export-sales)
+│   ├── export-company-sales.js # To samo dla spółki (KSEF_COMPANY_NIP) -> data/company-sales.json, woła go export-sales.js
 │   ├── regenerate-month-pdfs.js # Wymusza regenerację (nadpisanie) PDF-ów za dany rok/miesiąc
 │   ├── alert-failure.js        # Mailowy alert o awarii usługi (wołane przez systemd OnFailure=)
 │   ├── setup-register-sheet.js # Jednorazowo tworzy arkusz "Rejestr faktur" (sekcja 9)
